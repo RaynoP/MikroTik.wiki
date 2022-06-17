@@ -1,0 +1,167 @@
+Welcome to the MikroTik wiki!
+
+==Highsite IP Config==
+
+{| class="sortable" border="1" cellspacing="0" cellpadding="5"
+|- bgcolor="#e7e8ff"
+! width="110"|IP Range
+! width="200"|IP Assignment
+
+|-
+| SO AS Number
+| 64663
+
+|-
+| 172.25.102.1
+| SO1 - Core Router
+
+|-
+| 172.25.102.2
+| SO2 - Sector Router 1 (N)
+
+|-
+| 172.25.102.3
+| SO2 - Sector Router 2 (SE)
+
+|-
+| 172.25.102.4
+| Reserved For Loopback
+
+|-
+| 172.25.102.5
+| Reserved For Loopback
+
+|-
+| 172.25.102.8/30
+| SO1 - SO2 Inter Router Subnet
+
+|-
+| 172.25.102.12/30
+| SO1 - SO3 Inter Router Subnet
+
+|-
+| 172.25.102.16/30
+| SO1 - SOx Inter Router Subnet
+
+|-
+| 172.25.102.20/30
+| SO1 - SOx Inter Router Subnet
+
+|- bgcolor="#e7e8ff"
+| BGP
+| Nano-Bridges
+
+|-
+| 172.25.102.24/32
+| SO1 - EG BGP
+
+|-
+| 172.25.102.25/32
+| SO1 - GC BGP
+
+|-
+| 172.25.102.26/32
+| SO1 - RL BGP
+
+|-
+| 172.25.102.27/32
+| SO1 - TD BGP
+
+|-
+| 172.25.102.28/32
+| SO1 - Spare
+
+|-
+| 172.25.102.29/32
+| SO1 - WD BGP
+
+|-
+| 172.25.102.30/32
+| SO1 - Spare
+
+|-
+| 172.25.102.31/32
+| SO1 - VN-RB
+
+|- bgcolor="#e7e8ff"
+| Ether
+| Nano-Bridges
+
+|-
+| 172.25.102.32/30
+| SO1 - EG Nano-Bridge
+
+|-
+| 172.25.102.36/30
+| SO1 - GC Rocket
+
+|-
+| 172.25.102.40/30
+| SO1 - RL3 Nano-Bridge
+
+|-
+| 172.25.102.44/30
+| SO1 - TD Nano-Bridge
+
+|-
+| 172.25.102.48/30
+| SO1 - Spare
+
+|-
+| 172.25.102.52/30
+| SO1 - WD Nano-Bridge
+
+|-
+| 172.25.102.56/30
+| SO1 - Spare
+
+|-
+| 172.25.102.60/30
+| SO1 - Spare
+
+|- bgcolor="#e7e8ff"
+| Multi-Link
+| Sectors
+
+|-
+| 172.25.102.64/28
+| SOSectorSE
+
+|-
+| 172.25.102.80/28
+| Reserved For Multi-Link
+
+|-
+| 172.25.102.96/27
+| SOSectorN
+
+|-
+| 172.25.102.128/28
+| Estate
+
+|-
+| 172.25.102.144/28
+| Reserved For Multi-Link
+
+|-
+| 172.25.102.160/28
+| Anycast
+
+|- bgcolor="#e7e8ff"
+| PTP-Link
+| User Direct Links
+
+|-
+| 172.25.102.176/29
+| KWAuMF
+
+|-
+| 172.25.103.0/24
+| Client IP Addresses
+
+|}
+
+* SilkyOak Highsite has remote Syslog!!!!
+* DO NOT LOGON with admin - it will not work
+* DO NOT LOGON to the core router and expect to add any users, there are sector RBs for that
+* Please fill the user ranges from the bottom up
