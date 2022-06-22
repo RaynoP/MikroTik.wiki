@@ -1,167 +1,95 @@
-Welcome to the MikroTik wiki!
+=DN42 IP Range Breakdown=
 
-==Highsite IP Config==
+First subnet object as listed in the DN42 registry:
 
-{| class="sortable" border="1" cellspacing="0" cellpadding="5"
-|- bgcolor="#e7e8ff"
-! width="110"|IP Range
-! width="200"|IP Assignment
-
+{| border="1" cellspacing="0" cellpadding="5"
+! width="100"|Variable
+! width="200"|Description
 |-
-| SO AS Number
-| 64663
-
+| route
+| 172.22.130.192/27
 |-
-| 172.25.102.1
-| SO1 - Core Router
-
+| descr	    
+| VIRCOSNET DN42 IPv4 subnet
 |-
-| 172.25.102.2
-| SO2 - Sector Router 1 (N)
-
+| origin
+| AS4242423890
 |-
-| 172.25.102.3
-| SO2 - Sector Router 2 (SE)
-
+| mnt-by
+| VIRCOSNET-MNT
 |-
-| 172.25.102.4
-| Reserved For Loopback
-
-|-
-| 172.25.102.5
-| Reserved For Loopback
-
-|-
-| 172.25.102.8/30
-| SO1 - SO2 Inter Router Subnet
-
-|-
-| 172.25.102.12/30
-| SO1 - SO3 Inter Router Subnet
-
-|-
-| 172.25.102.16/30
-| SO1 - SOx Inter Router Subnet
-
-|-
-| 172.25.102.20/30
-| SO1 - SOx Inter Router Subnet
-
-|- bgcolor="#e7e8ff"
-| BGP
-| Nano-Bridges
-
-|-
-| 172.25.102.24/32
-| SO1 - EG BGP
-
-|-
-| 172.25.102.25/32
-| SO1 - GC BGP
-
-|-
-| 172.25.102.26/32
-| SO1 - RL BGP
-
-|-
-| 172.25.102.27/32
-| SO1 - TD BGP
-
-|-
-| 172.25.102.28/32
-| SO1 - Spare
-
-|-
-| 172.25.102.29/32
-| SO1 - WD BGP
-
-|-
-| 172.25.102.30/32
-| SO1 - Spare
-
-|-
-| 172.25.102.31/32
-| SO1 - VN-RB
-
-|- bgcolor="#e7e8ff"
-| Ether
-| Nano-Bridges
-
-|-
-| 172.25.102.32/30
-| SO1 - EG Nano-Bridge
-
-|-
-| 172.25.102.36/30
-| SO1 - GC Rocket
-
-|-
-| 172.25.102.40/30
-| SO1 - RL3 Nano-Bridge
-
-|-
-| 172.25.102.44/30
-| SO1 - TD Nano-Bridge
-
-|-
-| 172.25.102.48/30
-| SO1 - Spare
-
-|-
-| 172.25.102.52/30
-| SO1 - WD Nano-Bridge
-
-|-
-| 172.25.102.56/30
-| SO1 - Spare
-
-|-
-| 172.25.102.60/30
-| SO1 - Spare
-
-|- bgcolor="#e7e8ff"
-| Multi-Link
-| Sectors
-
-|-
-| 172.25.102.64/28
-| SOSectorSE
-
-|-
-| 172.25.102.80/28
-| Reserved For Multi-Link
-
-|-
-| 172.25.102.96/27
-| SOSectorN
-
-|-
-| 172.25.102.128/28
-| Estate
-
-|-
-| 172.25.102.144/28
-| Reserved For Multi-Link
-
-|-
-| 172.25.102.160/28
-| Anycast
-
-|- bgcolor="#e7e8ff"
-| PTP-Link
-| User Direct Links
-
-|-
-| 172.25.102.176/29
-| KWAuMF
-
-|-
-| 172.25.103.0/24
-| Client IP Addresses
-
+| source
+| DN42
 |}
 
-* SilkyOak Highsite has remote Syslog!!!!
-* DO NOT LOGON with admin - it will not work
-* DO NOT LOGON to the core router and expect to add any users, there are sector RBs for that
-* Please fill the user ranges from the bottom up
+==Subnet breakdown and IP Config==
+
+{| border="1" cellspacing="0" cellpadding="5"
+! width="130"|
+! width="200"|
+! width="400"|
+
+|-
+| AS Number
+| 4242423890
+|
+
+|-
+| 100.64.0.0/10
+| Carrier-grade NAT
+| 
+
+Third-octet:
+  2nd digit-
+    1st nibble
+      Country code
+    2nd nibble
+      DC code
+
+Fourth-octet:
+  001 - 020
+    Loopback IPs - MK RBs         - Routers
+  021 - 040
+    Loopback IPs - Ubuntu 22 LTS  - Routers
+  041 - 050
+    Loopback IPs - Ubuntu 22 LTS  - Core Route Server
+  051 - 060
+    Loopback IPs - Transit nodes  - Services node
+  061 - 063
+    Wasted
+  065 - 126
+    /29, /30 Subnets reserved
+  129 - 254
+    /29, /30 subnets for peering 
+
+|- border="1" cellspacing="0" cellpadding="5"
+! width="130"|Subnet - CGN
+! width="200"|Subnet - DN42
+! width="400"|Assignment
+
+|-
+| 100.64.0.51
+| 172.22.130.193
+| Main DC, RB51 - VPN
+
+|-
+| 100.64.0.41
+| N/A
+| Main DC, UB41 - Core Routing
+
+|-
+| 100.64.0.61
+| N/A
+| Main DC, UB61 - Primary DNS Server
+
+|- 
+!| Internal
+!| Peering
+| 
+
+|-
+| 100.64.0.128/30
+| N/A
+| RB01 - UB01 Interlink
+
+|}
